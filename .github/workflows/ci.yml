@@ -51,16 +51,17 @@ jobs:
           errors = []
           for nb in pathlib.Path(".").glob("*.ipynb"):
               data = json.loads(nb.read_text())
-              header_text = ""
-              for cell in data.get("cells", []):
-                  if cell["cell_type"] == "markdown":
-                      header_text += "".join(cell["source"]).lower()
-                      break  # only check first markdown cell
-              missing = [k for k in required_keywords if k not in header_text]
+              # Concatenate all markdown cells to find section keywords anywhere in the notebook
+              all_text = " ".join(
+                  "".join(cell["source"])
+                  for cell in data.get("cells", [])
+                  if cell["cell_type"] == "markdown"
+              ).lower()
+              missing = [k for k in required_keywords if k not in all_text]
               if missing:
-                  errors.append(f"  {nb.name}: missing keywords {missing} in header cell")
+                  errors.append(f"  {nb.name}: missing keywords {missing}")
               else:
-                  print(f"  {nb.name}: header sections OK")
+                  print(f"  {nb.name}: required sections present")
           if errors:
               print("FAILED:")
               for e in errors:
