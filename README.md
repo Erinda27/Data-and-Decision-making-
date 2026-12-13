@@ -1,5 +1,8 @@
 # Data and Decision Making
 
+[![CI](https://github.com/Erinda27/Data-and-Decision-making-/actions/workflows/ci.yml/badge.svg)](https://github.com/Erinda27/Data-and-Decision-making-/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Applied analytics notebooks covering HR workforce attrition and social media NLP — written in Python on Google Colab.
 
 **Author:** Erinda Simakaj · **GitHub:** [@Erinda27](https://github.com/Erinda27)
@@ -54,3 +57,11 @@ Datasets are not included in this repository. Both notebooks use a `google.colab
 - **Unit 7:** one or more Excel files containing social media post exports (text, date, source columns). Column names are normalised inside the notebook.
 
 No personal data or proprietary data is committed to this repository.
+
+---
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).
+
+The datasets are uploaded at runtime and are not committed to this repository. Each dataset is governed by its own licence — verify before redistributing.

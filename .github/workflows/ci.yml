@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: "Validate notebooks and dependencies"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate notebooks are valid JSON
+        run: |
+          python3 - << 'EOF'
+          import json, sys, pathlib
+          errors = []
+          for nb in pathlib.Path(".").glob("*.ipynb"):
+              try:
+                  data = json.loads(nb.read_text())
+                  cells = data.get("cells", [])
+                  print(f"  {nb.name}: {len(cells)} cells — OK")
+              except json.JSONDecodeError as e:
+                  errors.append(f"  {nb.name}: {e}")
+          if errors:
+              print("FAILED:")
+              for e in errors:
+                  print(e)
+              sys.exit(1)
+          print(f"All {len(list(pathlib.Path('.').glob('*.ipynb')))} notebooks valid.")
+          EOF
+
+      - name: Check notebooks have required sections
+        run: |
+          python3 - << 'EOF'
+          import json, sys, pathlib
+          required_keywords = ["business question", "method", "data", "output"]
+          errors = []
+          for nb in pathlib.Path(".").glob("*.ipynb"):
+              data = json.loads(nb.read_text())
+              header_text = ""
+              for cell in data.get("cells", []):
+                  if cell["cell_type"] == "markdown":
+                      header_text += "".join(cell["source"]).lower()
+                      break  # only check first markdown cell
+              missing = [k for k in required_keywords if k not in header_text]
+              if missing:
+                  errors.append(f"  {nb.name}: missing keywords {missing} in header cell")
+              else:
+                  print(f"  {nb.name}: header sections OK")
+          if errors:
+              print("FAILED:")
+              for e in errors:
+                  print(e)
+              sys.exit(1)
+          EOF
