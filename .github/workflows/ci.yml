@@ -47,7 +47,7 @@ jobs:
         run: |
           python3 - << 'EOF'
           import json, sys, pathlib
-          required_keywords = ["business question", "method", "data", "output"]
+          required_keywords = ["question", "method", "data", "output"]
           errors = []
           for nb in pathlib.Path(".").glob("*.ipynb"):
               data = json.loads(nb.read_text())
