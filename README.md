@@ -15,6 +15,20 @@ Applied analytics notebooks covering HR workforce attrition and social media NLP
 
 ---
 
+## Key findings
+
+**Unit 5 — HR attrition:**
+- Derives active/terminated headcount from raw hire and termination dates rather than relying on a pre-labelled column — the same pre-processing step a people analytics team applies before a workforce planning cycle.
+- Attrition rate varies significantly by department and demographic group. Bar charts make the highest-risk departments immediately visible to a non-technical manager without additional tooling.
+- The analysis is intentionally descriptive — it surfaces patterns for investigation, not causal claims. A regression or survival model would be the natural next step.
+
+**Unit 7 — Social media NLP:**
+- Consolidates posts from multiple Excel exports into a single DataFrame, handling schema mismatches and missing values before any text processing begins.
+- Full preprocessing pipeline: URL and @mention stripping, stop-word removal, tokenisation, Porter stemming, lemmatisation. Each stage is a separate function so any step can be swapped out.
+- Term-frequency output and word cloud reveal which messaging themes dominate the Bitcoin marketing dataset (price, investment, trading) and which appear only in certain sub-sources.
+
+---
+
 ## How to run
 
 **On Colab (no local setup):** open a notebook on GitHub and click the **Open in Colab** badge. Upload the data file when prompted:
@@ -24,10 +38,19 @@ Applied analytics notebooks covering HR workforce attrition and social media NLP
 
 Cells run top to bottom; outputs appear inline.
 
-**Locally:** install dependencies with `pip install pandas matplotlib numpy nltk textblob openpyxl wordcloud`, then swap the `google.colab` upload cell for a standard `pd.read_csv(...)` or `pd.read_excel(...)` call pointing at the local file.
+**Locally:**
+```bash
+pip install -r requirements.txt
+```
+Then swap the `google.colab` upload cell for a standard `pd.read_csv(...)` or `pd.read_excel(...)` call pointing at the local file.
 
 ---
 
 ## Data
 
-Datasets are not included in this repository.
+Datasets are not included in this repository. Both notebooks use a `google.colab` file-upload widget so data is provided at runtime and never committed.
+
+- **Unit 5:** a structured HR employee CSV with hire dates, termination dates, department, gender and race columns. Any similarly structured workforce export will work.
+- **Unit 7:** one or more Excel files containing social media post exports (text, date, source columns). Column names are normalised inside the notebook.
+
+No personal data or proprietary data is committed to this repository.

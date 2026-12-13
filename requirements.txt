@@ -1,0 +1,17 @@
+# Pinned to the versions tested in Google Colab (Python 3.10+).
+# Install with: pip install -r requirements.txt
+# Or on Colab: !pip install -r requirements.txt
+
+# Unit 5 — HR workforce attrition analysis
+pandas==2.2.2
+matplotlib==3.9.0
+numpy==1.26.4
+
+# Unit 7 — Social media NLP (Bitcoin marketing)
+pandas==2.2.2
+matplotlib==3.9.0
+numpy==1.26.4
+nltk==3.8.1
+textblob==0.18.0
+openpyxl==3.1.2
+wordcloud==1.9.3
